@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máy Tính Đặc Biệt - Chỉ Hiện Chữ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <h1>🔤 Máy Tính Chữ A</h1>
+        <p class="subtitle">Bấm = sẽ chỉ hiện chữ, không hiện kết quả</p>
+        
+        <!-- Màn hình nhập -->
+        <div class="input-display">
+            <input type="text" id="display" placeholder="Nhập phép tính... (ví dụ: 1+1)">
+        </div>
+        
+        <!-- Màn hình hiển thị chữ -->
+        <div class="result-display">
+            <div class="result-label">Kết quả:</div>
+            <div class="custom-message" id="customMessage">
+                <!-- Chỉ hiện chữ ở đây -->
+            </div>
+        </div>
+
+        <!-- Calculator Buttons -->
+        <div class="buttons">
+            <button class="btn operator" onclick="clearDisplay()">C</button>
+            <button class="btn operator" onclick="deleteLast()">CE</button>
+            <button class="btn operator" onclick="appendToDisplay('%')">%</button>
+            <button class="btn operator" onclick="appendToDisplay('/')">/</button>
+
+            <button class="btn" onclick="appendToDisplay('7')">7</button>
+            <button class="btn" onclick="appendToDisplay('8')">8</button>
+            <button class="btn" onclick="appendToDisplay('9')">9</button>
+            <button class="btn operator" onclick="appendToDisplay('*')">×</button>
+
+            <button class="btn" onclick="appendToDisplay('4')">4</button>
+            <button class="btn" onclick="appendToDisplay('5')">5</button>
+            <button class="btn" onclick="appendToDisplay('6')">6</button>
+            <button class="btn operator" onclick="appendToDisplay('-')">-</button>
+
+            <button class="btn" onclick="appendToDisplay('1')">1</button>
+            <button class="btn" onclick="appendToDisplay('2')">2</button>
+            <button class="btn" onclick="appendToDisplay('3')">3</button>
+            <button class="btn operator" onclick="appendToDisplay('+')">+</button>
+
+            <button class="btn" onclick="appendToDisplay('0')">0</button>
+            <button class="btn" onclick="appendToDisplay('.')">.</button>
+            <button class="btn equals" onclick="calculate()">=</button>
+        </div>
+
+        <!-- Cài đặt chữ hiển thị -->
+        <div class="settings">
+            <h3>⚙️ Cài đặt chữ hiển thị</h3>
+            <div class="current-setting">
+                <strong>Chữ hiện tại:</strong> <span class="current-char" id="currentChar">A</span>
+            </div>
+            
+            <div class="change-setting">
+                <input type="text" id="newMessage" placeholder="Nhập chữ muốn hiển thị..." value="A" maxlength="10">
+                <div class="setting-buttons">
+                    <button class="set-btn" onclick="changeMessage()">Đổi chữ</button>
+                    <button class="reset-btn" onclick="resetToA()">Reset về A</button>
+                </div>
+            </div>
+            
+            <div class="example">
+                <h4>📋 Ví dụ:</h4>
+                <ul>
+                    <li>Nhập: <code>1 + 1</code> → Bấm = → Hiện: <strong>A</strong></li>
+                    <li>Nhập: <code>100 * 2</code> → Bấm = → Hiện: <strong>A</strong></li>
+                    <li>Nhập bất kỳ phép tính → Bấm = → Hiện: <strong>A</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
